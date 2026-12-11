@@ -1,1 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistema de gestión para pequeños negocios hosteleros</title>
+<meta name="description" content="Proyecto intermodular de ASIR: aplicación web de reservas, pedidos y stock para un bar, sobre una infraestructura de alta disponibilidad.">
+<style>
+:root{
+  --paper:#fbfaf7; --ink:#14213d; --muted:#55607a; --line:#d8dbe6;
+  --blue:#1f3fa8; --blue-soft:#e4eafb; --on-blue:#ffffff;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#0f1524; --ink:#e9edf8; --muted:#9aa6c4; --line:#2a3558;
+    --blue:#8fa8ff; --blue-soft:#1a2547; --on-blue:#0f1524;
+  }
+}
+*{box-sizing:border-box}
+html{color-scheme:light dark;scroll-padding-top:1rem}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:1.05rem/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:60rem;margin:0 auto;padding:0 1.25rem}
+h1,h2{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  font-weight:700;line-height:1.15;margin:0}
+h1{font-size:clamp(2.2rem,6vw,3.9rem);max-width:16ch}
+h2{font-size:1.7rem;margin-bottom:1rem}
+p{margin:0 0 1rem;max-width:68ch}
+a{color:var(--blue)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 
+header{padding:4rem 0 3rem;border-bottom:4px solid var(--blue)}
+.lead{font-size:1.25rem;max-width:44ch;margin:1.5rem 0 1rem}
+.meta{color:var(--muted);font-size:.95rem;margin:0 0 1.75rem}
+.btns{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{display:inline-block;padding:.65rem 1.1rem;border:2px solid var(--blue);
+  border-radius:4px;text-decoration:none;font-weight:600;color:var(--blue)}
+.btn.main{background:var(--blue);color:var(--on-blue)}
+
+section{padding:3rem 0;border-bottom:1px solid var(--line)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1.5rem 2.5rem}
+ul.plain{list-style:none;margin:0;padding:0}
+ul.plain li{padding:.1rem 0 .1rem 1rem;margin-bottom:.9rem;border-left:3px solid var(--blue)}
+ul.plain strong{display:block}
+
+dl.tech{display:grid;grid-template-columns:minmax(9rem,13rem) 1fr;gap:.6rem 1.5rem;margin:0}
+dl.tech dt{font-weight:700}
+dl.tech dd{margin:0}
+@media (max-width:34rem){dl.tech{grid-template-columns:1fr;gap:0}dl.tech dd{margin-bottom:.9rem}}
+
+.diagram{overflow-x:auto;border:1px solid var(--line);padding:1rem}
+.diagram svg{display:block;min-width:34rem;width:100%;height:auto}
+.node{fill:var(--blue-soft);stroke:var(--blue);stroke-width:1.5}
+.link{stroke:var(--muted);stroke-width:1.3;fill:none}
+.dash{stroke:var(--blue);stroke-width:1.6;stroke-dasharray:5 4;fill:none}
+.t{fill:var(--ink);font:600 14px system-ui,sans-serif;text-anchor:middle}
+.s{fill:var(--muted);font:12px system-ui,sans-serif;text-anchor:middle}
+.note{color:var(--muted);font-size:.95rem;margin-top:.75rem}
+
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.25rem;margin-top:1rem}
+.shots figure{margin:0}
+.shots img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.shots figcaption{font-size:.9rem;color:var(--muted);margin-top:.4rem}
+
+ol.fases{list-style:none;margin:0;padding:0}
+ol.fases li{display:grid;grid-template-columns:9.5rem 1fr;gap:.25rem 1.25rem;
+  padding:.8rem 0;border-top:1px solid var(--line)}
+ol.fases li:last-child{border-bottom:1px solid var(--line)}
+.estado{font-weight:700}
+.hecha{color:var(--blue)}
+.curso{color:var(--ink);text-decoration:underline;text-decoration-color:var(--blue);
+  text-decoration-thickness:3px;text-underline-offset:4px}
+.pend{color:var(--muted);font-weight:600}
+@media (max-width:34rem){ol.fases li{grid-template-columns:1fr}}
+
+footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem}
+footer ul{list-style:none;padding:0;margin:0 0 1rem;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>Sistema de gestión para pequeños negocios hosteleros</h1>
+    <p class="lead">Una aplicación web para que los clientes de un bar reserven mesa, pidan y hagan consultas, y para que el personal controle el stock, sobre dos servidores que siguen funcionando si uno falla.</p>
+    <p class="meta">Marcos Ruiz García. Proyecto intermodular del ciclo de Administración de Sistemas Informáticos en Red, IES Triana, curso 26/27. Entrega prevista en junio de 2027.</p>
+    <div class="btns">
+      <a class="btn main" href="https://github.com/amarruigar-ops/Sistema-inform-tico-para-peque-o-negocio-hostelero.">Repositorio en GitHub</a>
+      <a class="btn" href="https://iestriana-team-b9sh7jtv.atlassian.net/jira/software/projects/KAN/boards/1?filter=&amp;groupBy=none&amp;atlOrigin=eyJpIjoiNTdjNjUxZDIxOWEzNGQxNjkwZWYyZGY0N2QyYTQwNjEiLCJwIjoiaiJ9">Tablero de Jira</a>
+      <a class="btn" href="https://www.figma.com/make/vnpZdQyytBaSRNhA8QoAVP/Web-de-Reservas-y-Pedidos?t=xP7PN0TLsF0jrzzw-20&amp;fullscreen=1">Prototipo en Figma</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="problema">
+  <h2>El problema</h2>
+  <p>El proyecto nace en el bar de pueblo donde trabajo, un negocio humilde con pocos recursos. Allí, la falta de un sistema provoca cuatro problemas cada semana:</p>
+  <ul class="plain">
+    <li><strong>Se piden productos agotados.</strong> Los camareros no siempre saben qué se ha acabado.</li>
+    <li><strong>Las reservas en papel se pisan.</strong> A veces no queda claro de qué mesa es cada cliente.</li>
+    <li><strong>Los pedidos quitan tiempo al personal</strong> en hora punta, y los clientes se quejan de la tardanza.</li>
+    <li><strong>El stock se lleva a mano y desordenado,</strong> así que falta o sobra producto.</li>
+  </ul>
+  <p>Existen soluciones como Glovo, TheFork o CoverManager, pero cada una cubre solo una parte (pedidos o reservas) y suelen implicar comisiones o cuotas mensuales. En algunas, los datos de los clientes pertenecen a la plataforma y no al negocio. Este proyecto reúne reservas, pedidos y stock en un único sistema, propio del negocio y pensado para uno pequeño.</p>
+</section>
+
+<section id="objetivos">
+  <h2>Objetivos principales</h2>
+  <ul class="plain two">
+    <li><strong>Web accesible</strong> desde móvil y ordenador, con roles de cliente, trabajador y dueño.</li>
+    <li><strong>Base de datos</strong> con clientes, productos, pedidos, reservas y stock, replicada entre los dos servidores.</li>
+    <li><strong>Alta disponibilidad:</strong> dos balanceadores con una IP virtual compartida y dos servidores web activos en clúster.</li>
+    <li><strong>Copias de seguridad</strong> automáticas en la nube, de las que se pueda restaurar el servidor.</li>
+    <li><strong>Seguridad</strong> para un servidor expuesto a internet: firewall y HTTPS.</li>
+    <li><strong>Monitorización</strong> del sistema y de las copias, y un dominio público para llegar a la web.</li>
+  </ul>
+</section>
+
+<section id="funcionalidades">
+  <h2>Qué permite hacer</h2>
+  <div class="two">
+    <ul class="plain">
+      <li><strong>Reservar mesa</strong> eligiendo fecha, hora, comensales y mesa, en terraza o en salón.</li>
+      <li><strong>Pedir</strong> para recoger, a domicilio o en el propio bar, con el precio calculado.</li>
+      <li><strong>Pagar de forma simulada.</strong> El proyecto no incluye pagos reales.</li>
+    </ul>
+    <ul class="plain">
+      <li><strong>Consultar</strong> la carta, las redes sociales y el teléfono, y enviar consultas al bar.</li>
+      <li><strong>Iniciar sesión</strong> si se desea; los datos quedan guardados en la base de datos.</li>
+      <li><strong>Gestionar el stock</strong> (trabajadores y dueño). Si un producto se agota, el sistema deja de aceptar pedidos de él.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="arquitectura">
+  <h2>Cómo está montado</h2>
+  <p>El despliegue previsto usa cuatro equipos físicos conectados por cable al router del bar. La parte de pruebas se simula con máquinas virtuales en VirtualBox.</p>
+  <div class="diagram">
+    <svg viewBox="0 0 760 410" role="img" aria-labelledby="dt dd">
+      <title id="dt">Arquitectura prevista</title>
+      <desc id="dd">Los clientes llegan a una IP virtual compartida por dos balanceadores. Cada balanceador reparte entre dos servidores web con la base de datos replicada. El servidor 1 aloja la monitorización y el 2 envía copias a Google Drive.</desc>
+      <path class="link" d="M380 50V80"/>
+      <path class="link" d="M380 120V135H230V150M380 135H530V150"/>
+      <path class="link" d="M230 200V250M230 200L530 250M530 200L230 250M530 200V250"/>
+      <path class="dash" d="M330 280H430"/>
+      <path class="link" d="M230 310V345M530 310V345"/>
+      <rect class="node" x="280" y="10" width="200" height="40" rx="4"/>
+      <text class="t" x="380" y="35">Clientes y personal</text>
+      <rect class="node" x="270" y="80" width="220" height="40" rx="4"/>
+      <text class="t" x="380" y="105">IP virtual (Keepalived)</text>
+      <rect class="node" x="130" y="150" width="200" height="50" rx="4"/>
+      <text class="t" x="230" y="172">Balanceador 1</text><text class="s" x="230" y="190">HAProxy</text>
+      <rect class="node" x="430" y="150" width="200" height="50" rx="4"/>
+      <text class="t" x="530" y="172">Balanceador 2</text><text class="s" x="530" y="190">HAProxy</text>
+      <rect class="node" x="130" y="250" width="200" height="60" rx="4"/>
+      <text class="t" x="230" y="275">Servidor web 1</text><text class="s" x="230" y="294">Apache, PHP, MySQL</text>
+      <rect class="node" x="430" y="250" width="200" height="60" rx="4"/>
+      <text class="t" x="530" y="275">Servidor web 2</text><text class="s" x="530" y="294">Apache, PHP, MySQL</text>
+      <text class="s" x="380" y="270">replicación</text>
+      <rect class="node" x="130" y="345" width="200" height="44" rx="4"/>
+      <text class="t" x="230" y="372">Monitorización (VM)</text>
+      <rect class="node" x="430" y="345" width="200" height="44" rx="4"/>
+      <text class="t" x="530" y="372">Copias a Google Drive</text>
+    </svg>
+  </div>
+  <p class="note">Esquema simplificado. El diagrama completo, con subredes y direcciones IP, estará en la documentación del repositorio.</p>
+</section>
+
+<section id="tecnologias">
+  <h2>Tecnologías</h2>
+  <dl class="tech">
+    <dt>Sistema y virtualización</dt><dd>Ubuntu en todos los equipos; VirtualBox para simular el despliegue.</dd>
+    <dt>Aplicación web</dt><dd>HTML y PHP sobre Apache.</dd>
+    <dt>Base de datos</dt><dd>MySQL, con SQL como lenguaje de consulta y replicación entre los dos nodos.</dd>
+    <dt>Alta disponibilidad</dt><dd>HAProxy para repartir el tráfico y Keepalived para la IP virtual compartida.</dd>
+    <dt>Copias de seguridad</dt><dd>mysqldump, Bash y cron para automatizarlas, y rclone para subirlas a Google Drive.</dd>
+    <dt>Seguridad y red</dt><dd>Firewall, HTTPS y un dominio público con DNS.</dd>
+    <dt>Monitorización</dt><dd>Prometheus para recoger los datos y Grafana para verlos.</dd>
+    <dt>Diseño y trabajo</dt><dd>Figma, Cisco Packet Tracer, Visual Studio Code, Jira y GitHub.</dd>
+  </dl>
+</section>
+
+<section id="prototipos">
+  <h2>Prototipos y diseño técnico</h2>
+  <p>Primeras pantallas de la web para clientes, el modelo de la base de datos y el esquema de red del anteproyecto.</p>
+  <div class="shots">
+    <figure><img src="inicio.png" alt="Pantalla de inicio de la web" loading="lazy"><figcaption>Pantalla de inicio</figcaption></figure>
+    <figure><img src="reservas-terraza.png" alt="Reserva de mesa en la terraza" loading="lazy"><figcaption>Reserva de mesa en terraza</figcaption></figure>
+    <figure><img src="pedidos.png" alt="Pantalla de pedido" loading="lazy"><figcaption>Pedido</figcaption></figure>
+    <figure><img src="er.png" alt="Diagrama entidad-relación de la base de datos" loading="lazy"><figcaption>Modelo entidad-relación</figcaption></figure>
+    <figure><img src="red.png" alt="Esquema de red del negocio" loading="lazy"><figcaption>Esquema de red (borrador)</figcaption></figure>
+  </div>
+</section>
+
+<section id="estado">
+  <h2>Estado actual</h2>
+  <p>El anteproyecto está terminado. Ahora se está concretando el diseño técnico y la planificación de tareas.</p>
+  <ol class="fases">
+    <li><span class="estado hecha">Hecha</span><span>Planificación inicial: idea, estado del arte y anteproyecto.</span></li>
+    <li><span class="estado curso">En curso</span><span>Análisis y diseño: base de datos, interfaces, red, usuarios y permisos.</span></li>
+    <li><span class="estado pend">Pendiente</span><span>Desarrollo e implementación.</span></li>
+    <li><span class="estado pend">Pendiente</span><span>Pruebas y validación, incluida la simulación de la caída de un servidor.</span></li>
+    <li><span class="estado pend">Pendiente</span><span>Despliegue y puesta en marcha.</span></li>
+    <li><span class="estado pend">Pendiente</span><span>Mantenimiento y soporte.</span></li>
+  </ol>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/amarruigar-ops/Sistema-inform-tico-para-peque-o-negocio-hostelero.">Repositorio en GitHub</a></li>
+      <li><a href="https://iestriana-team-b9sh7jtv.atlassian.net/jira/software/projects/KAN/boards/1?filter=&amp;groupBy=none&amp;atlOrigin=eyJpIjoiNTdjNjUxZDIxOWEzNGQxNjkwZWYyZGY0N2QyYTQwNjEiLCJwIjoiaiJ9">Tablero de Jira</a></li>
+    </ul>
+    <p>Proyecto intermodular de ASIR, IES Triana, curso 26/27.</p>
+  </div>
+</footer>
+
+</body>
+</html>

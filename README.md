@@ -241,11 +241,10 @@ Por último, solucionar los posibles problemas que puedan surgir y realizar mejo
 
 <https://www.figma.com/make/vnpZdQyytBaSRNhA8QoAVP/Web-de-Reservas-y-Pedidos?t=xP7PN0TLsF0jrzzw-20&fullscreen=1>
 
-Prototipo de la red:
+
 
 Página web del proyecto: https://amarruigar-ops.github.io/Sistema-inform-tico-para-peque-o-negocio-hostelero./
 
-![Prototipo de la red](red.png)
 
 **Bibliografías:**
 

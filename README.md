@@ -179,11 +179,11 @@ Para hacer el prototipo de red, he utilizado CiscoPacketracer.
 
 ## FASES DE DESARROLLO
 
-**Planificación inicial:**Definir cómo voy a desarrollar el proyecto y qué elementos voy a necesitar para llevarlo a cabo. Organizar las tareas que tengo que realizar, establecer los objetivos que quiero conseguir y determinar qué máquinas, programas y servicios voy a utilizar. También estudiaré cómo distribuir el trabajo para poder completar todas las partes del proyecto.
+**Planificación inicial**:Definir cómo voy a desarrollar el proyecto y qué elementos voy a necesitar para llevarlo a cabo. Organizar las tareas que tengo que realizar, establecer los objetivos que quiero conseguir y determinar qué máquinas, programas y servicios voy a utilizar. También estudiaré cómo distribuir el trabajo para poder completar todas las partes del proyecto.
 
-**Análisis y diseño:**Estudiar cómo va a funcionar el sistema y cómo se van a relacionar sus diferentes componentes. Diseñar la estructura de la base de datos, la interfaz de la página web y la infraestructura de red que utilizarán los servidores. También definir los distintos tipos de usuarios y sus permisos, así como los servicios que necesitaré configurar para garantizar el funcionamiento y la seguridad del sistema.
+**Análisis y diseño**:Estudiar cómo va a funcionar el sistema y cómo se van a relacionar sus diferentes componentes. Diseñar la estructura de la base de datos, la interfaz de la página web y la infraestructura de red que utilizarán los servidores. También definir los distintos tipos de usuarios y sus permisos, así como los servicios que necesitaré configurar para garantizar el funcionamiento y la seguridad del sistema.
 
-**Desarrollo e implementación:**Comenzar a desarrollar la aplicación web utilizando HTML y PHP. Crear las diferentes páginas y funcionalidades, como el inicio de sesión, la consulta de la carta, la realización de pedidos y la gestión de reservas.
+**Desarrollo e implementación**:Comenzar a desarrollar la aplicación web utilizando HTML y PHP. Crear las diferentes páginas y funcionalidades, como el inicio de sesión, la consulta de la carta, la realización de pedidos y la gestión de reservas.
 
 También voy a configurar la base de datos MySQL, creando las tablas necesarias para almacenar la información de los clientes, productos, pedidos, reservas y stock.
 
@@ -191,7 +191,7 @@ Posteriormente, voy a instalar y configurar los servidores Apache en las máquin
 
 Por último, voy a implementar el sistema de balanceo de carga mediante HAProxy y Keepalived, además de configurar las copias de seguridad automatizadas y el sistema de monitorización.
 
-**Pruebas y validación:**Una vez desarrollado el sistema, tendrá que realizar diferentes pruebas para comprobar que todas las funcionalidades funcionan correctamente.
+**Pruebas y validación**:Una vez desarrollado el sistema, tendrá que realizar diferentes pruebas para comprobar que todas las funcionalidades funcionan correctamente.
 
 Voy a comprobar que los clientes pueden registrarse, iniciar sesión, consultar los productos, realizar pedidos y reservar mesas. También tengo que verificar que los trabajadores puedan gestionar el stock y consultar los pedidos y reservas.
 
@@ -199,7 +199,7 @@ Además, tendré que realizar pruebas de conectividad entre las máquinas, voy a
 
 También habrá que comprobar que las copias de seguridad se realizan correctamente y que los datos pueden recuperarse en caso de fallo. Por último, voy a revisar el sistema de monitorización para asegurarme de que recoge correctamente la información de los servidores.
 
-**Despliegue :**Cuando haya comprobado que todo funciona correctamente, proceder a poner en funcionamiento el sistema en el entorno preparado para el proyecto.
+**Despliegue** :Cuando haya comprobado que todo funciona correctamente, proceder a poner en funcionamiento el sistema en el entorno preparado para el proyecto.
 
 Configurar el dominio y el acceso a la página web, verificar que los servicios estén activos y que los clientes puedan acceder desde diferentes dispositivos, tanto móviles como ordenadores.
 
@@ -215,29 +215,29 @@ Por último, solucionar los posibles problemas que puedan surgir y realizar mejo
 
 ## Módulos del ciclo formativo relacionados
 
-**Implantación de sistemas operativos:**Instalación y configuración de Ubuntu en los servidores y máquinas virtuales.
+**Implantación de sistemas operativos**:Instalación y configuración de Ubuntu en los servidores y máquinas virtuales.
 
-**Planificación y administración de redes:**Configuración de la red, direcciones IP, router, switch y conexión entre servidores.
+**Planificación y administración de redes**:Configuración de la red, direcciones IP, router, switch y conexión entre servidores.
 
-**Fundamentos de hardware:**Selección y configuración de los componentes físicos de los equipos.
+**Fundamentos de hardware**:Selección y configuración de los componentes físicos de los equipos.
 
-**Gestión de bases de datos:**Creación y diseño de la base de datos MySQL para almacenar clientes, pedidos, reservas y productos.
+**Gestión de bases de datos**:Creación y diseño de la base de datos MySQL para almacenar clientes, pedidos, reservas y productos.
 
-**Lenguajes de marcas y sistemas de gestión de información:**Utilización de HTML para diseñar y estructurar la página web.
+**Lenguajes de marcas y sistemas de gestión de información**:Utilización de HTML para diseñar y estructurar la página web.
 
-**Administración de sistemas operativos:**Administración de los servidores, usuarios, permisos y automatización de tareas.
+**Administración de sistemas operativos**:Administración de los servidores, usuarios, permisos y automatización de tareas.
 
-**Servicios de red e Internet:**Configuración de Apache, DNS y otros servicios necesarios para publicar la web.
+**Servicios de red e Internet**:Configuración de Apache, DNS y otros servicios necesarios para publicar la web.
 
-**Implantación de aplicaciones web:**Desarrollo e instalación de la aplicación web utilizando HTML y PHP.
+**Implantación de aplicaciones web**:Desarrollo e instalación de la aplicación web utilizando HTML y PHP.
 
-**Administración de sistemas gestores de bases de datos:**Administración de MySQL, copias de seguridad y replicación de bases de datos.
+**Administración de sistemas gestores de bases de datos**:Administración de MySQL, copias de seguridad y replicación de bases de datos.
 
-**Seguridad y alta disponibilidad:**Protección de los servidores, configuración de HAProxy, Keepalived y monitorización.
+**Seguridad y alta disponibilidad**:Protección de los servidores, configuración de HAProxy, Keepalived y monitorización.
 
 ## ANEXOS Y BIBLIOGRAFÍA
 
-**Anexos:**Prototipo interfaz de la página web:
+**Anexos**:Prototipo interfaz de la página web:
 
 <https://www.figma.com/make/vnpZdQyytBaSRNhA8QoAVP/Web-de-Reservas-y-Pedidos?t=xP7PN0TLsF0jrzzw-20&fullscreen=1>
 
@@ -255,8 +255,3 @@ Búsqueda de Estado del arte:
 
 <https://glovoapp.com/docs/es/faq/>
 
-Datos MySQL:
-
-Información HAproxy
-
-Ubuntu:

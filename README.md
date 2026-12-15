@@ -245,6 +245,8 @@ Prototipo de la red:
 
 ![Prototipo de la red](doc/red.png)
 
+Página web del proyecto: https://amarruigar-ops.github.io/Sistema-inform-tico-para-peque-o-negocio-hostelero./
+
 **Bibliografías:**
 
 Búsqueda de Estado del arte:
